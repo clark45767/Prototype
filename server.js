@@ -51,7 +51,7 @@ app.get("/api/health", (req, res) => {
     res.json({
         status: "Capricorn backend online",
         model: process.env.OPENROUTER_MODEL ||
-            "nvidia/nemotron-3-ultra-550b-a55b:free"
+            "baidu/ernie-5.5-flash-preview"
     });
 });
 
@@ -81,7 +81,7 @@ app.post("/api/chat", async (req, res) => {
             typeof model === "string" && model.trim()
                 ? model.trim()
                 : process.env.OPENROUTER_MODEL ||
-                "nvidia/nemotron-3-ultra-550b-a55b:free";
+                "baidu/ernie-5.5-flash-preview";
 
         if (!key) {
             return res.status(500).json({
