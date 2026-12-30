@@ -57,7 +57,7 @@ app.get("/api/health", (req, res) => {
 
 app.post("/api/chat", async (req, res) => {
     try {
-        const { message, apiKey, model, mode } = req.body || {};
+        const { message, apiKey, mode } = req.body || {};
 
         if (typeof message !== "string" || !message.trim()) {
             return res.status(400).json({
@@ -77,11 +77,9 @@ app.post("/api/chat", async (req, res) => {
                 ? apiKey.trim()
                 : process.env.OPENROUTER_API_KEY;
 
+        // Always use the server-configured model; ignore stale browser selections.
         const selectedModel =
-            typeof model === "string" && model.trim()
-                ? model.trim()
-                : process.env.OPENROUTER_MODEL ||
-                "openrouter/free";
+            process.env.OPENROUTER_MODEL || "openrouter/free";
 
         if (!key) {
             return res.status(500).json({
